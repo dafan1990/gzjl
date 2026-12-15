@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy 接入 DeepSeek 图文步骤卡</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    background: #f5f6f8;
+    color: #1f2329;
+    line-height: 1.7;
+    padding: 32px 16px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  .head {
+    background: linear-gradient(135deg, #c8102e 0%, #9e0b24 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 26px 30px;
+    box-shadow: 0 6px 18px rgba(200,16,46,.18);
+  }
+  .head h1 { font-size: 24px; letter-spacing: 1px; }
+  .head p { margin-top: 8px; opacity: .92; font-size: 14px; }
+  .principle {
+    background: #fff;
+    border-left: 5px solid #c8102e;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .principle b { color: #c8102e; }
+  .step {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    align-items: flex-start;
+  }
+  .num {
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #c8102e;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+  }
+  .body { flex: 1; }
+  .body h3 { font-size: 16px; margin-bottom: 6px; }
+  .body p { font-size: 14px; color: #333; }
+  .body code {
+    background: #f1f2f4;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 13px;
+    color: #9e0b24;
+  }
+  .tip {
+    background: #fff7e6;
+    border: 1px solid #ffd591;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: #874d00;
+  }
+  .warn {
+    background: #fff1f0;
+    border: 1px solid #ffa39e;
+    border-left: 5px solid #c8102e;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 18px 0;
+    font-size: 14px;
+    color: #820014;
+  }
+  .warn b { color: #c8102e; }
+  figure { margin: 20px 0; text-align: center; }
+  figure svg { max-width: 100%; height: auto; }
+  figcaption { font-size: 13px; color: #888; margin-top: 8px; }
+  .notes {
+    background: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  }
+  .notes h3 { font-size: 16px; margin-bottom: 10px; color: #c8102e; }
+  .notes ul { padding-left: 20px; }
+  .notes li { font-size: 14px; margin-bottom: 6px; }
+  .footer { text-align: center; color: #aaa; font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="head">
+    <h1>WorkBuddy 接入 DeepSeek · 图文步骤卡</h1>
+    <p>用你自己的额度，不扣 WorkBuddy 积分 · 照着配，5 分钟搞定</p>
+  </div>
+
+  <div class="principle">
+    <b>核心原理：</b>WorkBuddy 的模型下拉框里有两个 DeepSeek——上半部分「自带」走平台积分，最底部「自定义模型」区走你 DeepSeek 账户。配好 Key <b>并选对位置</b>，才真省。
+  </div>
+
+  <div class="step">
+    <div class="num">1</div>
+    <div class="body">
+      <h3>准备 API Key（先在 DeepSeek 充值）</h3>
+      <p>打开 <code>platform.deepseek.com</code> → 注册/登录 → 左侧「API Keys」→「创建」→ 复制 <code>sk-</code> 开头的密钥。<b>密钥只显示一次，立刻存好。</b></p>
+      <div class="tip">先充值 20 元，Key 才有可用额度。这笔钱是给 DeepSeek 官方的，和 WorkBuddy 积分是两本账。</div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">2</div>
+    <div class="body">
+      <h3>打开模型设置</h3>
+      <p>WorkBuddy 左下角齿轮 ⚙ <b>设置</b> → 切到「<b>模型</b>」标签。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">3</div>
+    <div class="body">
+      <h3>添加自定义模型</h3>
+      <p>下滑到「<b>自定义模型</b>」区 → 点「添加模型」→ 提供商选 <b>DeepSeek</b>（URL 和模型名会自动填）→ 粘贴 API Key → 保存。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">4</div>
+    <div class="body">
+      <h3>完全退出重开</h3>
+      <p>右键托盘图标「退出」，再重新打开 WorkBuddy。<b>光关窗口不够</b>——后台还在跑，配置不会加载。</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="num">5</div>
+    <div class="body">
+      <h3>选对模型（最关键的坑）</h3>
+      <p>回到对话，点模型下拉框 → 翻到<b>最底部「自定义模型」分组</b> → 选带自定义标识的 DeepSeek。</p>
+      <div class="warn">⚠️ 别选列表上半部分「自带」的 DeepSeek，那个照样扣 WorkBuddy 积分，你充的 20 元一点没用上。</div>
+    </div>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, sans-serif">
+      <rect x="20" y="20" width="640" height="280" rx="12" fill="#fff" stroke="#e0e0e0"/>
+      <text x="40" y="50" font-size="15" font-weight="700" fill="#1f2329">模型下拉列表（示意）</text>
+      <!-- 上半区 自带 -->
+      <rect x="40" y="70" width="600" height="90" rx="8" fill="#fafafa" stroke="#e8e8e8"/>
+      <text x="56" y="92" font-size="12" fill="#888">▸ 系统内置模型</text>
+      <rect x="56" y="100" width="560" height="24" rx="4" fill="#fff" stroke="#ddd"/>
+      <text x="68" y="117" font-size="13" fill="#333">混元 / GLM-5.2 / …</text>
+      <rect x="56" y="128" width="560" height="24" rx="4" fill="#fff" stroke="#ddd"/>
+      <text x="68" y="145" font-size="13" fill="#333">DeepSeek-V4-Pro（系统内置）</text>
+      <rect x="500" y="131" width="108" height="18" rx="9" fill="#fff1f0"/>
+      <text x="512" y="144" font-size="11" fill="#c8102e">扣平台积分</text>
+      <!-- 分隔 -->
+      <line x1="40" y1="172" x2="640" y2="172" stroke="#ccc" stroke-dasharray="4 4"/>
+      <!-- 下半区 自定义 -->
+      <rect x="40" y="182" width="600" height="100" rx="8" fill="#f6ffed" stroke="#b7eb8f"/>
+      <text x="56" y="204" font-size="12" fill="#389e0d">▸ 自定义模型（你添加的）</text>
+      <rect x="56" y="212" width="560" height="24" rx="4" fill="#fff" stroke="#b7eb8f"/>
+      <text x="68" y="229" font-size="13" fill="#333">DeepSeek（自定义 · 走你的 API Key）</text>
+      <rect x="470" y="215" width="138" height="18" rx="9" fill="#f6ffed"/>
+      <text x="482" y="228" font-size="11" fill="#389e0d">扣你 DeepSeek 账户 ✓</text>
+      <!-- 箭头指向下半区 -->
+      <path d="M360 175 C 360 188, 360 188, 360 198" stroke="#c8102e" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="372" y="196" font-size="12" font-weight="700" fill="#c8102e">选这个</text>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+          <path d="M0 0 L8 4 L0 8 z" fill="#c8102e"/>
+        </marker>
+      </defs>
+    </svg>
+    <figcaption>示意图：两个 DeepSeek，务必选底部「自定义」那个</figcaption>
+  </figure>
+
+  <div class="step">
+    <div class="num">6</div>
+    <div class="body">
+      <h3>验证是否生效</h3>
+      <p>发一条消息，看左下角积分余额：<b>没变</b> = 成功（走你 DeepSeek 的钱）；<b>掉了</b> = 选错位置，还在走内置。</p>
+      <div class="tip">一般一次对话扣 10–50 分，掉了就是选错了。</div>
+    </div>
+  </div>
+
+  <div class="notes">
+    <h3>注意事项</h3>
+    <ul>
+      <li>你充的 20 元是给 DeepSeek 官方的，和 WorkBuddy 积分<b>两本账、不互抵</b>。</li>
+      <li>个别场景（如联网搜索）即便走自定义模型，仍可能吞少量 WorkBuddy 积分。</li>
+      <li>DeepSeek API 暂<b>不支持图片</b>，有图文需求换别的模型（接入方式一样）。</li>
+      <li>API Key 泄露即失效，别外传；如泄露去平台重新生成。</li>
+    </ul>
+  </div>
+
+  <div class="footer">丰台区党群服务中心 · WorkBuddy 使用备忘</div>
+
+</div>
+</body>
+</html>
